@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "project": "pwa-sensors",
+  "authority": "README.md",
+  "last_reviewed": "2026-12-09",
+  "review_due": "2027-01-09",
+  "work_item": "PWA-LIVE-SENSORS",
+  "approval_ref": "conversation:2026-12-09-complete-portfolio-sweep",
+  "requirement": "Start and stop real browser motion observation with explicit permission and unavailable states; retain only the app shell offline.",
+  "implementation_refs": ["src/motion.js", "src/app.js", "index.html", "sw.js"],
+  "verification_refs": [
+    "tests/motion.test.mjs",
+    "tests/browser/app.spec.js",
+    ".github/workflows/ci.yml"
+  ],
+  "design_refs": [
+    "docs/governance/live-sensors.md",
+    "docs/governance/direction.json"
+  ],
+  "limitations": [
+    "No physical Android/iOS sensor qualification",
+    "No calibration claim",
+    "No deployment or release"
+  ]
+}

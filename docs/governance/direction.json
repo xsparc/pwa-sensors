@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "f3dc4b419c21c630309e8cdd2e09e15879b39a43",
+  "scanned_at": "2026-12-09",
+  "coverage": [
+    "Repository implementation and CI history",
+    "Device motion permission and secure context",
+    "Service worker offline lifecycle"
+  ],
+  "findings": [
+    {
+      "finding": "Deliver a user-initiated, permission-aware motion viewer with offline app-shell caching before adding secondary analytics.",
+      "source_event_date": "Living web standards; checked 2026-12-09",
+      "citations": [
+        "https://www.w3.org/TR/orientation-event/",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers"
+      ],
+      "confidence": "high for browser contracts; physical-device support requires measurement",
+      "relevance": "The repository has no runnable sensor workflow or CI.",
+      "direction_alignment": "Directly implements the accelerometer/gyroscope project purpose.",
+      "opportunity_or_risk": "Explicit missing-channel and permission states avoid fabricated readings; samples remain local.",
+      "engineering_cost": "One static application and a bounded permission/session controller.",
+      "disposition": "adopt",
+      "roadmap_delta": "Establish the core workflow and automated browser checks.",
+      "verification_needed": "Unit and real browser integration tests; separately label physical sensor qualification."
+    }
+  ],
+  "overall_recommendation": "Implement the first complete local sensor workflow and CI.",
+  "evidence_gaps": [
+    "No physical Android/iOS measurements",
+    "No existing external user issues"
+  ]
+}

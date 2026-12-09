@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102c3a" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <title>PWA Sensors · Motion on your device</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">PWA SENSORS / LOCAL MOTION</p>
+        <h1>See your device<br />in motion.</h1>
+        <p class="intro">
+          Live acceleration and rotation. No account, uploads, or stored
+          readings.
+        </p>
+      </header>
+      <section class="controls" aria-label="Sensor controls">
+        <button id="start">Start sensors</button
+        ><button id="stop" disabled>Stop</button>
+        <p id="status" role="status" data-state="idle">Ready when you are.</p>
+      </section>
+      <section class="grid" aria-label="Sensor readings">
+        <article>
+          <p class="eyebrow">01 / ACCELERATION</p>
+          <h2>Movement <small>m/s²</small></h2>
+          <p>Gravity removed, when available.</p>
+          <dl>
+            <div>
+              <dt>X</dt>
+              <dd id="acceleration-x">—</dd>
+            </div>
+            <div>
+              <dt>Y</dt>
+              <dd id="acceleration-y">—</dd>
+            </div>
+            <div>
+              <dt>Z</dt>
+              <dd id="acceleration-z">—</dd>
+            </div>
+          </dl>
+        </article>
+        <article>
+          <p class="eyebrow">02 / GRAVITY INCLUDED</p>
+          <h2>With gravity <small>m/s²</small></h2>
+          <p>Includes the effect of gravity.</p>
+          <dl>
+            <div>
+              <dt>X</dt>
+              <dd id="gravity-x">—</dd>
+            </div>
+            <div>
+              <dt>Y</dt>
+              <dd id="gravity-y">—</dd>
+            </div>
+            <div>
+              <dt>Z</dt>
+              <dd id="gravity-z">—</dd>
+            </div>
+          </dl>
+        </article>
+        <article>
+          <p class="eyebrow">03 / ROTATION RATE</p>
+          <h2>Rotation <small>°/s</small></h2>
+          <p>Rotation about the device axes.</p>
+          <dl>
+            <div>
+              <dt>X (β)</dt>
+              <dd id="rotation-x">—</dd>
+            </div>
+            <div>
+              <dt>Y (γ)</dt>
+              <dd id="rotation-y">—</dd>
+            </div>
+            <div>
+              <dt>Z (α)</dt>
+              <dd id="rotation-z">—</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+      <footer>
+        <p>
+          Reported sample interval: <span id="interval">Waiting</span>. A dash
+          means the browser did not supply that value.
+        </p>
+        <p>
+          Sensors pause when this page is hidden. Browser support and device
+          calibration vary; this is an educational viewer.
+        </p>
+        <p id="offline">Offline support is being checked.</p>
+      </footer>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

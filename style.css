@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #102c3a;
+  background: #eef3f2;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 64px 24px 30px;
+}
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  font-weight: 750;
+  color: #38645c;
+}
+h1 {
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  margin: 20px 0;
+}
+.intro {
+  font-size: 1.12rem;
+  max-width: 480px;
+  line-height: 1.6;
+}
+.controls {
+  margin: 32px 0;
+}
+button {
+  font: inherit;
+  font-weight: 650;
+  padding: 14px 24px;
+  border: 1px solid #102c3a;
+  border-radius: 8px;
+  background: #102c3a;
+  color: white;
+  cursor: pointer;
+  margin-right: 8px;
+}
+button + button {
+  background: transparent;
+  color: #102c3a;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 3px solid #239882;
+  outline-offset: 4px;
+}
+#status {
+  min-height: 1.5em;
+  font-size: 0.9rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+article {
+  background: white;
+  border: 1px solid #d8e3df;
+  border-radius: 14px;
+  padding: 24px;
+}
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+h2 small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #586a73;
+}
+article > p:not(.eyebrow) {
+  font-size: 0.85rem;
+  color: #586a73;
+  min-height: 2.3em;
+}
+dl {
+  margin-bottom: 0;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid #e8eeec;
+}
+dt {
+  color: #586a73;
+  font-size: 0.8rem;
+}
+dd {
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+footer {
+  max-width: 800px;
+  margin-top: 28px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #586a73;
+}
+@media (max-width: 760px) {
+  main {
+    padding-top: 36px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  article > p:not(.eyebrow) {
+    min-height: auto;
+  }
+}
