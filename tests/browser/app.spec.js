@@ -65,3 +65,29 @@ test("denial offers recovery without pretending sensors are active", async ({
     page.getByRole("button", { name: "Stop", exact: true }),
   ).toBeDisabled();
 });
+
+test("offline level uses a separate opt-in and preserves other caches", async ({
+  page,
+  context,
+}) => {
+  await page.addInitScript(async () => {
+    await caches.open("pwa-sensors-other-site");
+  });
+  await page.goto("/");
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await expect
+    .poll(() => page.evaluate(() => caches.has("pwa-sensors-other-site")))
+    .toBe(true);
+  expect((await page.request.get("/level/package.json")).status()).toBe(404);
+  await context.setOffline(true);
+  await page.getByRole("link", { name: "Open pocket level" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Pocket level" }),
+  ).toBeVisible();
+  await expect(page.locator("#zero")).toBeDisabled();
+  await expect(page.locator("#x")).toHaveText("—");
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.getByRole("status")).not.toContainText("Ready.");
+  await page.reload();
+  await expect(page.getByRole("status")).toContainText("Ready.");
+});

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pocket level</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>ORIENTATION / 01</span>
+        <h1>Pocket level</h1>
+      </header>
+      <p>Lay the screen face up. Use Zero here to compare two surfaces.</p>
+      <div class="dial" aria-hidden="true"><div id="bubble" hidden></div></div>
+      <div class="axes">
+        <div>Across <strong id="x">—</strong></div>
+        <div>Along <strong id="y">—</strong></div>
+      </div>
+      <p role="status" id="status">Ready. Readings stay on your device.</p>
+      <div class="buttons">
+        <button id="start">Start</button
+        ><button id="zero" disabled>Zero here</button
+        ><button id="stop" disabled>Stop</button>
+      </div>
+      <footer>
+        Stop clears the reference. For comparisons within 45° of flat.
+      </footer>
+    </main>
+  </body>
+</html>

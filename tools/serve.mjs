@@ -9,6 +9,10 @@ const files = new Map([
   ["/style.css", ["style.css", "text/css"]],
   ["/src/app.js", ["src/app.js", "text/javascript"]],
   ["/src/motion.js", ["src/motion.js", "text/javascript"]],
+  ["/level/", ["level/index.html", "text/html"]],
+  ["/level/style.css", ["level/style.css", "text/css"]],
+  ["/level/src/app.js", ["level/src/app.js", "text/javascript"]],
+  ["/level/src/level.js", ["level/src/level.js", "text/javascript"]],
   ["/sw.js", ["sw.js", "text/javascript"]],
   [
     "/manifest.webmanifest",

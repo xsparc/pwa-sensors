@@ -50,3 +50,13 @@ Android/iOS sensor and permission-sheet testing remains a separate
 qualification; automated events do not prove device calibration or iOS support.
 
 [Design and evidence](docs/governance/live-sensors.md) · [Apache-2.0 license](LICENSE)
+
+## Pocket level
+
+[Compare surface tilt](level/README.md) using a phone's orientation sensors
+and a temporary zero reference. The standalone example lives in `level/`.
+
+Choose **Open pocket level** from the motion page after offline setup
+completes. Its own Start button controls orientation access. The app caches
+only the static screens and scripts in a scope-specific cache. It never
+purges other applications' caches. Use the browser Back action to return.
