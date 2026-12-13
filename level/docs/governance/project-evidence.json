@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "project": "pwa-sensors",
+  "authority": "README.md",
+  "last_reviewed": "2026-12-12",
+  "review_due": "2027-01-12",
+  "work_item": "PWA-RELATIVE-LEVEL",
+  "approval_ref": "conversation:2026-12-12-portfolio-sweep",
+  "requirement": "Compare face-up angles against a user zero and release readings on stop or hide.",
+  "implementation_refs": ["src/level.js", "src/app.js", "index.html"],
+  "verification_refs": ["tests/level.test.mjs", "tests/browser/level.spec.js"],
+  "design_refs": ["README.md"],
+  "limitations": [
+    "No physical Android/iOS sensor qualification",
+    "No calibration claim",
+    "No deployment or release"
+  ]
+}

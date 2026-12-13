@@ -1,0 +1,104 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #10272c;
+  color: #e8f5ed;
+  font:
+    1rem/1.45 system-ui,
+    sans-serif;
+}
+main {
+  width: min(100%, 30rem);
+  margin: auto;
+  padding: clamp(1rem, 5vw, 2.2rem);
+}
+header span {
+  color: #9fd9bc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+h1 {
+  margin: 0;
+  font-size: 2.3rem;
+  letter-spacing: -0.04em;
+}
+.dial {
+  width: min(70vw, 16rem);
+  aspect-ratio: 1;
+  position: relative;
+  border: 2px solid #8eb4aa;
+  border-radius: 50%;
+  margin: 1.5rem auto;
+  background:
+    linear-gradient(transparent 49.75%, #8eb4aa 50%, transparent 50.25%),
+    linear-gradient(90deg, transparent 49.75%, #8eb4aa 50%, transparent 50.25%),
+    repeating-radial-gradient(circle, #1f3d41 0 15%, #668b862e 15% 16%);
+}
+.dial:before,
+#bubble {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.dial:before {
+  border: 2px solid #a0dbbf;
+}
+#bubble {
+  width: 12%;
+  background: #cbfb84;
+  box-shadow: 0 0 20px #bcff6766;
+}
+.axes,
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-evenly;
+  text-align: center;
+}
+.axes > div {
+  flex: 1;
+}
+strong {
+  display: block;
+  font-size: 1.65rem;
+  font-variant-numeric: tabular-nums;
+}
+#status {
+  text-align: center;
+  min-height: 3rem;
+}
+button {
+  flex: auto;
+  font: inherit;
+  font-weight: 650;
+  min-height: 3rem;
+  border-radius: 2rem;
+  border: 1px solid #91b6a7;
+  color: inherit;
+  background: #254149;
+}
+#start:enabled {
+  background: #cbfb84;
+  color: #122d32;
+}
+button:disabled {
+  opacity: 0.55;
+}
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 1.5rem;
+  color: #abccc2;
+}
