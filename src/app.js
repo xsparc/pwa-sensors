@@ -1,4 +1,4 @@
-import { MotionSession } from "./motion.js";
+import { MotionSession, peakAcceleration } from "./motion.js";
 
 /** @param {string} id */
 function element(id) {
@@ -25,6 +25,8 @@ const api =
   /** @type {(typeof DeviceMotionEvent & import('./motion.js').MotionAPI)|undefined} */ (
     globalThis.DeviceMotionEvent
   );
+/** @type {number|null} */
+let peak = null;
 const session = new MotionSession(
   window,
   api,
@@ -48,6 +50,8 @@ const session = new MotionSession(
           number === null ? "—" : number.toFixed(2);
       }
     }
+    peak = peakAcceleration(value.acceleration, peak);
+    element("peak").textContent = peak === null ? "—" : peak.toFixed(2);
     element("interval").textContent =
       value.interval === null
         ? "Unavailable"
@@ -55,6 +59,8 @@ const session = new MotionSession(
   },
 );
 element("start").addEventListener("click", () => {
+  peak = null;
+  element("peak").textContent = "—";
   void session.start();
 });
 element("stop").addEventListener("click", () => session.stop());
