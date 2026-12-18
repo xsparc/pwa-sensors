@@ -97,3 +97,14 @@ export class MotionSession {
     if (notify) this.state("stopped");
   }
 }
+
+/** Largest complete gravity-free acceleration magnitude this session.
+ * @param {Axes} axes
+ * @param {number|null} previous
+ */
+export function peakAcceleration({ x, y, z }, previous) {
+  if (x === null || y === null || z === null) return previous;
+  const value = Math.hypot(x, y, z);
+  if (!Number.isFinite(value)) return previous;
+  return previous === null ? value : Math.max(previous, value);
+}

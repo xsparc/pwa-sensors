@@ -60,3 +60,10 @@ Choose **Open pocket level** from the motion page after offline setup
 completes. Its own Start button controls orientation access. The app caches
 only the static screens and scripts in a scope-specific cache. It never
 purges other applications' caches. Use the browser Back action to return.
+
+## Compare peak acceleration
+
+Start sensors, move the phone and tap Stop to read the largest magnitude
+observed across complete gravity-free X, Y and Z samples. Partial readings
+leave the peak unchanged. The value stays in memory until the next Start
+or reload. It reflects sampled events only and can miss brief peaks.

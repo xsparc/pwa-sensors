@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { MotionSession, sample } from "../src/motion.js";
+import { MotionSession, peakAcceleration, sample } from "../src/motion.js";
 
 function fixture(api = {}, secure = true) {
   const target = new EventTarget();
@@ -88,4 +88,14 @@ test("permission exceptions are fixed status and empty events stay waiting", asy
   f.emit({ acceleration: { x: null } });
   assert.equal(f.states.at(-1), "waiting");
   assert.equal(f.samples.length, 0);
+});
+
+test("peak needs three finite axes and preserves the largest reading", () => {
+  assert.equal(peakAcceleration({ x: 0, y: 0, z: null }, null), null);
+  assert.equal(peakAcceleration({ x: 0, y: 0, z: 0 }, null), 0);
+  const peak = peakAcceleration({ x: -3, y: 0, z: 4 }, null);
+  assert.equal(peak, 5);
+  assert.equal(peakAcceleration({ x: 1, y: 2, z: 1 }, peak), 5);
+  assert.equal(peakAcceleration({ x: 100, y: null, z: 2 }, peak), 5);
+  assert.equal(peakAcceleration({ x: Infinity, y: 0, z: 0 }, peak), 5);
 });

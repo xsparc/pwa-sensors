@@ -91,3 +91,31 @@ test("offline level uses a separate opt-in and preserves other caches", async ({
   await page.reload();
   await expect(page.getByRole("status")).toContainText("Ready.");
 });
+
+test("a fresh start clears the held peak without using gravity", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.DeviceMotionEvent = class extends Event {};
+  });
+  await page.goto("/");
+  const start = page.locator("#start");
+  await start.click();
+  await page.evaluate(() => {
+    for (const acceleration of [
+      { x: 3, y: -4, z: 0 },
+      { x: 1, y: 0, z: 0 },
+    ]) {
+      window.dispatchEvent(
+        Object.assign(new Event("devicemotion"), {
+          acceleration,
+          accelerationIncludingGravity: { x: 0, y: 0, z: 10 },
+        }),
+      );
+    }
+  });
+  await page.locator("#stop").click();
+  await expect(page.locator("#peak")).toHaveText("5.00");
+  await start.click();
+  await expect(page.locator("#peak")).toHaveText("—");
+});
