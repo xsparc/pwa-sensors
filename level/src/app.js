@@ -10,6 +10,8 @@ const stop = /** @type {HTMLButtonElement} */ (element("stop"));
 const zero = /** @type {HTMLButtonElement} */ (element("zero"));
 const bubble = element("bubble"),
   status = element("status");
+const hold = /** @type {HTMLButtonElement} */ (element("hold"));
+let held = false;
 let generation = 0;
 /** @type {import('./level.js').Reading|null} */
 let sample = null;
@@ -19,7 +21,10 @@ function announce(message) {
   if (status.textContent !== message) status.textContent = message;
 }
 function render() {
-  zero.disabled = !sample;
+  hold.disabled = !sample;
+  hold.textContent = held ? "Resume" : "Hold";
+  zero.disabled = held || !sample;
+  if (held) return;
   bubble.hidden = !sample;
   if (!sample) {
     element("x").textContent = element("y").textContent = "—";
@@ -34,6 +39,7 @@ function render() {
 }
 /** @param {DeviceOrientationEvent} event */
 function update(event) {
+  if (held) return;
   sample = reading(event.beta, event.gamma);
   announce(
     sample
@@ -44,6 +50,7 @@ function update(event) {
 }
 /** @param {string} message */
 function finish(message) {
+  held = false;
   generation++;
   window.removeEventListener("deviceorientation", update);
   screen.orientation?.removeEventListener("change", render);
@@ -83,8 +90,18 @@ start.onclick = async () => {
       finish("Sensor access failed. Check your browser settings.");
   }
 };
+hold.onclick = () => {
+  if (!sample) return;
+  held = !held;
+  // Keep the displayed axes fixed even if the screen rotates while held.
+  if (!held) sample = null;
+  render();
+  announce(
+    held ? "Held. Resume for live readings." : "Waiting for a new reading.",
+  );
+};
 zero.onclick = () => {
-  if (sample) {
+  if (sample && !held) {
     origin = sample;
     render();
     announce("Reference saved until Stop.");

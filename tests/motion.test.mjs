@@ -99,3 +99,13 @@ test("peak needs three finite axes and preserves the largest reading", () => {
   assert.equal(peakAcceleration({ x: 100, y: null, z: 2 }, peak), 5);
   assert.equal(peakAcceleration({ x: Infinity, y: 0, z: 0 }, peak), 5);
 });
+
+test("a level reference survives new readings and screen rotations", async () => {
+  const { reading, offsets } = await import("../level/src/level.js");
+  const origin = reading(4, 2);
+  const sample = reading(7, -3);
+  assert.equal(reading(46, 0), null);
+  assert.deepEqual(offsets(sample, origin, 0), { x: -5, y: 3 });
+  assert.deepEqual(offsets(sample, origin, 90), { x: 3, y: 5 });
+  assert.deepEqual(offsets(sample, origin, -90), { x: -3, y: -5 });
+});
