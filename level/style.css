@@ -58,6 +58,7 @@ h1 {
 }
 .axes,
 .buttons {
+  flex-wrap: wrap;
   display: flex;
   gap: 0.5rem;
   justify-content: space-evenly;

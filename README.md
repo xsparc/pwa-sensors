@@ -67,3 +67,10 @@ Start sensors, move the phone and tap Stop to read the largest magnitude
 observed across complete gravity-free X, Y and Z samples. Partial readings
 leave the peak unchanged. The value stays in memory until the next Start
 or reload. It reflects sampled events only and can miss brief peaks.
+
+### Read the level after lifting the phone
+
+Select **Hold** while a valid comparison is visible. The marker and both
+displayed axes stay fixed as you move or rotate the phone. **Resume** keeps
+the zero reference and waits for a fresh reading. Stop or hide the page to
+clear both the held value and the reference. Nothing is stored or uploaded.

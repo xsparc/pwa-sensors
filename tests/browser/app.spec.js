@@ -119,3 +119,47 @@ test("a fresh start clears the held peak without using gravity", async ({
   await start.click();
   await expect(page.locator("#peak")).toHaveText("—");
 });
+
+test("hold fixes a calibrated reading until a fresh sample arrives", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.DeviceOrientationEvent = class extends Event {};
+    // Ignore hardware availability notifications from the browser.
+    window.addEventListener("deviceorientation", (event) => {
+      if (event.isTrusted) event.stopImmediatePropagation();
+    });
+  });
+  await page.goto("/level/");
+  const hold = page.locator("#hold");
+  const tilt = (beta) =>
+    page.evaluate(
+      (b) =>
+        window.dispatchEvent(
+          Object.assign(new Event("deviceorientation"), { beta: b, gamma: 0 }),
+        ),
+      beta,
+    );
+  await page.locator("#start").click();
+  await tilt(60);
+  await expect(hold).toBeDisabled();
+  await tilt(4);
+  await page.locator("#zero").click();
+  await tilt(7);
+  await expect(page.locator("#y")).toHaveText("3.0°");
+  await hold.click();
+  await tilt(38);
+  await tilt(70);
+  await expect(page.locator("#zero")).toBeDisabled();
+  await expect(page.locator("#y")).toHaveText("3.0°");
+  await hold.click();
+  await expect(page.locator("#y")).toHaveText("—");
+  await expect(hold).toBeDisabled();
+  await tilt(2);
+  await expect(page.locator("#y")).toHaveText("-2.0°");
+  await hold.click();
+  await page.locator("#stop").click();
+  await expect(page.locator("#y")).toHaveText("—");
+  await expect(hold).toBeDisabled();
+  await expect(hold).toHaveText("Hold");
+});
