@@ -1,4 +1,4 @@
-import { reading, offsets, marker } from "./level.js";
+import { reading, offsets, marker, steadyReference } from "./level.js";
 /** @param {string} id */
 function element(id) {
   const el = document.getElementById(id);
@@ -11,6 +11,9 @@ const zero = /** @type {HTMLButtonElement} */ (element("zero"));
 const bubble = element("bubble"),
   status = element("status");
 const hold = /** @type {HTMLButtonElement} */ (element("hold"));
+const steady = /** @type {HTMLButtonElement} */ (element("steady"));
+/** @type {Array<{beta:number,gamma:number}>} */
+const recent = [];
 let held = false;
 let generation = 0;
 /** @type {import('./level.js').Reading|null} */
@@ -24,6 +27,7 @@ function render() {
   hold.disabled = !sample;
   hold.textContent = held ? "Resume" : "Hold";
   zero.disabled = held || !sample;
+  steady.disabled = held || !steadyReference(recent);
   if (held) return;
   bubble.hidden = !sample;
   if (!sample) {
@@ -41,6 +45,10 @@ function render() {
 function update(event) {
   if (held) return;
   sample = reading(event.beta, event.gamma);
+  if (sample) {
+    recent.push(sample);
+    if (recent.length > 5) recent.shift();
+  } else recent.length = 0;
   announce(
     sample
       ? "Live. Readings stay on this device."
@@ -51,6 +59,7 @@ function update(event) {
 /** @param {string} message */
 function finish(message) {
   held = false;
+  recent.length = 0;
   generation++;
   window.removeEventListener("deviceorientation", update);
   screen.orientation?.removeEventListener("change", render);
@@ -92,6 +101,7 @@ start.onclick = async () => {
 };
 hold.onclick = () => {
   if (!sample) return;
+  recent.length = 0;
   held = !held;
   // Keep the displayed axes fixed even if the screen rotates while held.
   if (!held) sample = null;
@@ -99,6 +109,13 @@ hold.onclick = () => {
   announce(
     held ? "Held. Resume for live readings." : "Waiting for a new reading.",
   );
+};
+steady.onclick = () => {
+  const reference = steadyReference(recent);
+  if (!reference || held) return;
+  origin = reference;
+  render();
+  announce("Reference saved from five steady readings.");
 };
 zero.onclick = () => {
   if (sample && !held) {
