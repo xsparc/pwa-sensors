@@ -1,4 +1,4 @@
-const CACHE = `pwa-sensors-v4-${self.registration.scope}`;
+const CACHE = `pwa-sensors-v5-${self.registration.scope}`;
 const ASSETS = [
   "./",
   "./index.html",

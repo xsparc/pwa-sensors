@@ -36,3 +36,12 @@ export function marker(x, y) {
   const scale = 43 / Math.max(15, Math.hypot(x, y));
   return [50 + x * scale, 50 + y * scale];
 }
+
+/** @param {Reading[]} samples @returns {Reading|null} */
+export function steadyReference(samples) {
+  if (samples.length !== 5) return null;
+  const beta = samples.map((s) => s.beta).sort((a, b) => a - b);
+  const gamma = samples.map((s) => s.gamma).sort((a, b) => a - b);
+  if (beta[4] - beta[0] > 0.5 || gamma[4] - gamma[0] > 0.5) return null;
+  return reading(beta[2], gamma[2]);
+}
